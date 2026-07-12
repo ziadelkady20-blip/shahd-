@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>إلى ثهد...</title>
+<meta name="description" content="رحلة رومانسية فاخرة إلى ثهد">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+:root{
+  --white:#FAFAFA;
+  --coffee:#C8A97E;
+  --coffee-light:#E9D3AE;
+  --coffee-deep:#B08D57;
+  --brown:#4E342E;
+  --espresso:#2B1B14;
+  --cream:#F5EEE1;
+  --gold-gradient: linear-gradient(120deg,#B08D57 0%, #E9D3AE 45%, #C8A97E 100%);
+  --shadow-soft: 0 20px 60px -20px rgba(78,52,46,.25);
+  --shadow-card: 0 10px 40px -12px rgba(78,52,46,.18);
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:auto;}
+body{
+  background:var(--white);
+  color:var(--espresso);
+  font-family:'IBM Plex Sans Arabic', sans-serif;
+  overflow-x:hidden;
+  cursor:none;
+}
+@media (max-width:900px), (pointer:coarse){
+  body{cursor:auto;}
+  .cursor-dot,.cursor-ring{display:none !important;}
+}
+h1,h2,h3,.display{font-family:'Cairo', sans-serif;}
+img{max-width:100%;display:block;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+a{color:inherit;text-decoration:none;}
+::selection{background:var(--coffee-light);color:var(--espresso);}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:9px;}
+::-webkit-scrollbar-track{background:var(--white);}
+::-webkit-scrollbar-thumb{background:var(--gold-gradient);border-radius:10px;}
+
+/* Custom cursor */
+.cursor-dot,.cursor-ring{
+  position:fixed;top:0;left:0;pointer-events:none;z-index:9999;
+  border-radius:50%;transform:translate(-50%,-50%);
+}
+.cursor-dot{width:6px;height:6px;background:var(--coffee-deep);transition:transform .15s var(--ease);}
+.cursor-ring{width:34px;height:34px;border:1px solid var(--coffee);opacity:.6;transition:width .25s var(--ease),height .25s var(--ease),opacity .25s var(--ease),transform .12s linear;}
+.cursor-ring.hovered{width:54px;height:54px;opacity:1;background:rgba(200,169,126,.08);}
+.ripple{
+  position:fixed;pointer-events:none;z-index:9998;border-radius:50%;
+  border:1px solid var(--coffee);transform:translate(-50%,-50%);
+  animation:rippleOut .7s var(--ease) forwards;
+}
+@keyframes rippleOut{
+  from{width:0;height:0;opacity:.7;}
+  to{width:80px;height:80px;opacity:0;}
+}
+
+/* ============ LOADING SCREEN ============ */
+#loading-screen{
+  position:fixed;inset:0;background:var(--white);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  z-index:10000;transition:opacity .9s var(--ease), visibility .9s var(--ease);
+  gap:22px;
+}
+#loading-screen.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+.loader-heart{
+  width:34px;height:34px;position:relative;
+  animation:heartbeat 1.6s ease-in-out infinite;
+}
+.loader-heart svg{width:100%;height:100%;fill:var(--coffee-deep);}
+@keyframes heartbeat{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.12);}
+}
+.loader-text{
+  font-family:'Cairo',sans-serif;font-size:15px;letter-spacing:.5px;
+  color:var(--brown);font-weight:500;
+}
+.loader-bar{
+  width:200px;height:2px;background:rgba(78,52,46,.12);border-radius:2px;overflow:hidden;
+}
+.loader-bar-fill{
+  height:100%;width:0%;background:var(--gold-gradient);
+  animation:fillBar 2.4s var(--ease) forwards;
+}
+@keyframes fillBar{to{width:100%;}}
+
+/* ============ LOCK SCREEN ============ */
+#lock-screen{
+  position:fixed;inset:0;background:var(--white);z-index:9000;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  transition:opacity 1s var(--ease), filter 1s var(--ease), visibility 1s var(--ease);
+}
+#lock-screen.unlocking{opacity:0;filter:blur(18px);visibility:hidden;pointer-events:none;}
+.lock-blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;}
+.lock-blob.b1{width:340px;height:340px;background:var(--coffee-light);top:-100px;right:-80px;}
+.lock-blob.b2{width:280px;height:280px;background:var(--coffee);bottom:-90px;left:-60px;}
+.lock-blob.b3{width:200px;height:200px;background:var(--cream);top:40%;left:10%;}
+.lock-card{
+  position:relative;z-index:2;
+  width:min(420px,88vw);
+  padding:52px 36px 44px;
+  text-align:center;
+  background:rgba(255,255,255,.55);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(200,169,126,.35);
+  border-radius:28px;
+  box-shadow:var(--shadow-soft);
+}
+.lock-icon{width:46px;height:46px;margin:0 auto 26px;color:var(--coffee-deep);}
+.lock-icon svg{width:100%;height:100%;}
+.lock-heading{font-size:clamp(20px,4vw,25px);font-weight:700;color:var(--espresso);line-height:1.7;margin-bottom:10px;}
+.lock-sub{font-size:14.5px;color:var(--brown);opacity:.75;margin-bottom:34px;font-weight:400;}
+.lock-form{display:flex;flex-direction:column;gap:14px;}
+.lock-input{
+  width:100%;padding:15px 18px;border-radius:14px;text-align:center;
+  border:1px solid rgba(78,52,46,.18);background:rgba(255,255,255,.7);
+  font-size:15px;color:var(--espresso);letter-spacing:2px;
+  transition:border-color .3s var(--ease), box-shadow .3s var(--ease);
+}
+.lock-input:focus{outline:none;border-color:var(--coffee-deep);box-shadow:0 0 0 4px rgba(200,169,126,.18);}
+.lock-btn{
+  padding:14px;border-radius:14px;background:var(--gold-gradient);
+  color:var(--white);font-weight:600;font-size:15px;letter-spacing:.5px;
+  box-shadow:0 12px 28px -10px rgba(176,141,87,.55);
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.lock-btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px -10px rgba(176,141,87,.7);}
+.lock-error{
+  font-size:13.5px;color:var(--brown);opacity:0;height:0;overflow:hidden;
+  transition:opacity .4s var(--ease), height .4s var(--ease), margin .4s var(--ease);
+}
+.lock-error.show{opacity:1;height:auto;margin-top:6px;}
+.lock-input.shake{animation:shake .45s var(--ease);}
+@keyframes shake{
+  0%,100%{transform:translateX(0);}
+  20%{transform:translateX(-8px);}
+  40%{transform:translateX(8px);}
+  60%{transform:translateX(-5px);}
+  80%{transform:translateX(5px);}
+}
+
+/* ============ LAYOUT / SECTIONS ============ */
+#site{visibility:hidden;}
+#site.revealed{visibility:visible;}
+.section{
+  position:relative;min-height:100svh;width:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:110px 24px;overflow:hidden;
+}
+.eyebrow{
+  font-size:12.5px;letter-spacing:3px;color:var(--coffee-deep);
+  font-weight:600;margin-bottom:18px;text-transform:none;
+}
+.section-title{
+  font-size:clamp(28px,5vw,42px);font-weight:800;color:var(--espresso);
+  text-align:center;margin-bottom:16px;
+}
+.section-title span{
+  background:var(--gold-gradient);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+/* HERO */
+#hero{background:var(--white);position:relative;}
+#hero-particles{position:absolute;inset:0;z-index:0;opacity:.5;}
+.hero-inner{position:relative;z-index:2;text-align:center;max-width:720px;}
+.hero-title{
+  font-size:clamp(48px,10vw,96px);font-weight:900;color:var(--espresso);
+  line-height:1.1;margin-bottom:26px;
+}
+.hero-title .gold{background:var(--gold-gradient);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero-sub{
+  font-size:clamp(15px,2vw,18px);line-height:2.1;color:var(--brown);
+  opacity:.85;font-weight:400;margin-bottom:44px;
+}
+.btn-elegant{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:16px 40px;border-radius:100px;
+  background:var(--espresso);color:var(--white);
+  font-weight:600;font-size:15px;letter-spacing:.5px;
+  transition:transform .4s var(--ease), background .4s var(--ease), box-shadow .4s var(--ease);
+  box-shadow:0 14px 30px -12px rgba(43,27,20,.4);
+}
+.btn-elegant:hover{transform:translateY(-3px);background:var(--brown);}
+.hero-scroll-cue{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.6;
+}
+.hero-scroll-cue .line{width:1px;height:36px;background:var(--coffee-deep);animation:cueMove 2s ease-in-out infinite;}
+@keyframes cueMove{0%,100%{transform:scaleY(.4);opacity:.3;}50%{transform:scaleY(1);opacity:1;}}
+
+/* MESSAGE CARD */
+#message{background:var(--cream);}
+.message-card{
+  max-width:720px;width:100%;
+  background:rgba(255,255,255,.7);backdrop-filter:blur(14px);
+  border:1px solid rgba(200,169,126,.3);
+  border-radius:28px;padding:clamp(34px,6vw,64px);
+  box-shadow:var(--shadow-card);
+}
+.message-card h3{font-size:clamp(22px,3vw,28px);color:var(--espresso);margin-bottom:26px;font-weight:800;}
+.message-card p{
+  font-size:clamp(15px,1.7vw,16.5px);line-height:2.3;color:var(--brown);
+  margin-bottom:20px;font-weight:400;
+}
+.message-card p:last-child{margin-bottom:0;font-weight:600;color:var(--espresso);}
+
+/* LOVE LETTERS */
+#letters{background:var(--white);}
+.letters-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:30px;max-width:960px;width:100%;margin-top:50px;
+}
+.envelope{
+  position:relative;height:230px;border-radius:18px;cursor:pointer;
+  background:linear-gradient(135deg,var(--coffee-light),var(--coffee));
+  box-shadow:var(--shadow-card);overflow:hidden;perspective:1000px;
+}
+.envelope-flap{
+  position:absolute;top:0;left:0;right:0;height:60%;
+  background:linear-gradient(160deg,var(--coffee),var(--coffee-deep));
+  clip-path:polygon(0 0,100% 0,50% 70%);
+  transform-origin:top;transition:transform .8s var(--ease);
+  z-index:3;
+}
+.envelope.open .envelope-flap{transform:rotateX(180deg);}
+.envelope-seal{
+  position:absolute;top:34%;left:50%;transform:translate(-50%,-50%);
+  width:34px;height:34px;border-radius:50%;background:var(--espresso);
+  display:flex;align-items:center;justify-content:center;z-index:4;
+  transition:opacity .4s var(--ease);
+}
+.envelope.open .envelope-seal{opacity:0;}
+.envelope-seal svg{width:16px;height:16px;fill:var(--coffee-light);}
+.envelope-label{
+  position:absolute;bottom:16px;right:20px;left:20px;color:var(--white);
+  font-weight:700;font-size:14.5px;z-index:2;text-align:right;
+}
+.envelope-paper{
+  position:absolute;top:10px;left:10px;right:10px;bottom:10px;
+  background:var(--white);border-radius:12px;padding:22px 20px;
+  transform:translateY(90%);transition:transform .8s var(--ease) .1s;
+  overflow-y:auto;z-index:2;box-shadow:0 -6px 20px rgba(0,0,0,.06) inset;
+}
+.envelope.open .envelope-paper{transform:translateY(6%);}
+.envelope-paper p{font-size:13.8px;line-height:2;color:var(--brown);}
+.envelope-paper .sign-off{margin-top:12px;font-weight:700;color:var(--espresso);font-size:13px;}
+
+/* WHY */
+#why{background:var(--cream);}
+.why-intro{
+  max-width:680px;text-align:center;font-size:15.5px;line-height:2.2;
+  color:var(--brown);margin:0 0 40px;font-weight:500;
+}
+.why-intro b{color:var(--espresso);font-weight:700;}
+.why-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:18px;max-width:1100px;width:100%;margin-top:10px;
+}
+.why-card{
+  background:rgba(255,255,255,.65);border:1px solid rgba(200,169,126,.3);
+  border-radius:18px;padding:24px 20px;text-align:center;
+  box-shadow:var(--shadow-card);
+  transition:transform .5s var(--ease), box-shadow .5s var(--ease);
+}
+.why-card:hover{transform:translateY(-6px);box-shadow:0 20px 44px -18px rgba(78,52,46,.3);}
+.why-num{
+  font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;
+  color:var(--coffee-deep);margin-bottom:12px;opacity:.75;
+}
+.why-card p{font-size:14px;color:var(--espresso);line-height:1.85;font-weight:500;}
+
+/* COUNTER */
+#counter{background:var(--white);}
+.counter-grid{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin:40px 0 40px;}
+.counter-cell{
+  min-width:110px;padding:28px 20px;text-align:center;
+  background:var(--espresso);border-radius:20px;color:var(--white);
+  box-shadow:var(--shadow-card);
+}
+.counter-num{font-family:'Cairo',sans-serif;font-size:clamp(28px,4vw,38px);font-weight:800;
+  background:var(--gold-gradient);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.counter-label{font-size:12.5px;margin-top:8px;opacity:.75;letter-spacing:.5px;}
+.counter-note{max-width:560px;text-align:center;font-size:15px;line-height:2;color:var(--brown);opacity:.85;}
+
+/* FOOTER PRAYER */
+#footer-prayer{background:var(--white);text-align:center;}
+.prayer-box{max-width:700px;}
+.prayer-title{font-size:clamp(30px,5vw,44px);font-weight:800;color:var(--espresso);margin-bottom:34px;}
+.prayer-text{font-size:15.5px;line-height:2.4;color:var(--brown);margin-bottom:16px;font-weight:400;}
+.verse-box{margin:44px 0;padding:30px;border-top:1px solid rgba(200,169,126,.35);border-bottom:1px solid rgba(200,169,126,.35);}
+.verse-ar{font-family:'Cairo',sans-serif;font-size:clamp(19px,2.6vw,24px);color:var(--coffee-deep);font-weight:700;line-height:2;margin-bottom:10px;}
+.verse-ref{font-size:13px;color:var(--brown);opacity:.7;}
+.closing-line{font-size:16px;color:var(--espresso);font-weight:600;margin:30px 0 10px;line-height:1.9;}
+.made-with-love{font-size:13.5px;color:var(--brown);opacity:.7;margin-bottom:50px;}
+.signature{font-family:'Cairo',sans-serif;font-size:18px;color:var(--espresso);font-weight:700;line-height:1.9;}
+
+/* MUSIC BUTTON */
+#music-btn{
+  position:fixed;bottom:26px;left:26px;z-index:500;
+  width:56px;height:56px;border-radius:50%;background:var(--espresso);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 14px 30px -10px rgba(43,27,20,.5);
+  transition:transform .4s var(--ease);
+}
+#music-btn:hover{transform:scale(1.08);}
+#music-btn svg{width:20px;height:20px;fill:var(--coffee-light);}
+#music-btn .ring{
+  position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--coffee);
+  opacity:0;animation:none;
+}
+#music-btn.playing .ring{opacity:.6;animation:musicPulse 1.8s ease-out infinite;}
+@keyframes musicPulse{0%{transform:scale(.9);opacity:.6;}100%{transform:scale(1.5);opacity:0;}}
+
+/* floating soft dots */
+.floaty{
+  position:absolute;border-radius:50%;background:radial-gradient(circle,var(--coffee-light),transparent 70%);
+  opacity:.35;pointer-events:none;filter:blur(1px);
+}
+
+/* reveal helper */
+.reveal{opacity:0;transform:translateY(30px);}
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- LOADING SCREEN -->
+<div id="loading-screen">
+  <div class="loader-heart">
+    <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.1C.4 8.6 2 5 5.4 5c2 0 3.3 1.1 4 2.1C10.1 6.1 11.4 5 13.4 5 16.8 5 18.4 8.6 16.8 11.9 14.3 16.4 12 21 12 21z"/></svg>
+  </div>
+  <div class="loader-text">جارِ إعداد رحلتنا...</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- LOCK SCREEN -->
+<div id="lock-screen">
+  <div class="lock-blob b1"></div>
+  <div class="lock-blob b2"></div>
+  <div class="lock-blob b3"></div>
+  <div class="lock-card">
+    <div class="lock-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+        <rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/>
+        <path d="M7.5 10.5V7.5a4.5 4.5 0 0 1 9 0v3"/>
+        <circle cx="12" cy="15" r="1.3" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+    <h1 class="lock-heading">لكل قصةٍ باب...<br>وهذا باب قصتنا.</h1>
+    <p class="lock-sub">المفتاح بين يديكِ.</p>
+    <form class="lock-form" id="lockForm" autocomplete="off">
+      <input type="password" class="lock-input" id="lockInput" placeholder="أدخلي كلمة المرور" inputmode="numeric">
+      <button type="submit" class="lock-btn">دخول</button>
+      <div class="lock-error" id="lockError">يبدو أن هذا ليس المفتاح الصحيح... حاولي مرة أخرى 🤍</div>
+    </form>
+  </div>
+</div>
+
+<!-- MAIN SITE -->
+<div id="site">
+
+  <!-- HERO -->
+  <section class="section" id="hero">
+    <div id="hero-particles"></div>
+    <div class="hero-inner">
+      <h1 class="hero-title reveal">إلى <span class="gold">ثهد</span>...</h1>
+      <p class="hero-sub reveal">
+        رفيقة روحي وسندي في الحياة ثهد ❤️
+      </p>
+      <a href="#message" class="btn-elegant reveal" id="startJourney">ابدئي الرحلة</a>
+    </div>
+    <div class="hero-scroll-cue"><div class="line"></div></div>
+  </section>
+
+  <!-- FIRST MESSAGE -->
+  <section class="section" id="message">
+    <p class="eyebrow" data-aos="fade-up">رسالة من القلب</p>
+    <div class="message-card" data-aos="fade-up" data-aos-duration="900">
+      <h3>إلى ثهد...</h3>
+      <p>قبل أن تبدئي قراءة هذه الكلمات، أريدكِ أن تعلمي أن هذا المكان لم يُصنع ليُبهر أحدًا، بل صُنع لأنكِ أنتِ وحدكِ تستحقينه.</p>
+      <p>من بين كل الوجوه التي مرّت في حياتي، لم يكن اختياري لكِ مصادفة، ولم يكن وليد لحظة عابرة، بل كان يقينًا سكن قلبي منذ أن عرفتك.</p>
+      <p>اخترتكِ لأنكِ مختلفة، لأن فيكِ من الصفات ما يجعل القلب يطمئن، والروح تألف، والحياة تزداد جمالًا. اخترتكِ لأنكِ الإنسانة التي رأيت فيها ما لم أره في غيرها؛ صدقًا لا يتغيّر، وحنانًا لا ينضب، وقلبًا يستحق أن يُحَب بكل ما فيه.</p>
+      <p>لم أختركِ لأنكِ الأجمل بين النساء فحسب، بل لأنكِ الأجمل في نظري، والأقرب إلى قلبي، والأصدق حضورًا في روحي. ولو خُيّرت ألف مرة، وبين آلاف الوجوه، لاخترتكِ في كل مرة، دون تردد، ودون أن ألتفت إلى سواكِ.</p>
+      <p>فأنتِ لستِ مجرد اختيار، بل نعمة أحمد الله عليها كل يوم، وأجمل فصلٍ كُتب في قصة حياتي.</p>
+      <p>أهلًا بكِ في رحلتنا...</p>
+    </div>
+  </section>
+
+  <!-- LOVE LETTERS -->
+  <section class="section" id="letters">
+    <p class="eyebrow" data-aos="fade-up">رسائل الحب</p>
+    <h2 class="section-title" data-aos="fade-up">رسائل <span>لم تُرسل بعد</span></h2>
+    <div class="letters-grid">
+      <div class="envelope" data-aos="fade-up">
+        <div class="envelope-flap"></div>
+        <div class="envelope-seal"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.1C.4 8.6 2 5 5.4 5c2 0 3.3 1.1 4 2.1C10.1 6.1 11.4 5 13.4 5 16.8 5 18.4 8.6 16.8 11.9 14.3 16.4 12 21 12 21z"/></svg></div>
+        <div class="envelope-label">رسالة الصباح</div>
+        <div class="envelope-paper">
+          <p>كل يوم الصبح بفكر فيكِ الأول قبل أي حاجة تانية... كأن قلبي اتعود إنكِ تكوني أول خاطرة، وآخر حاجة بفكر فيها قبل ما أنام.</p>
+          <p class="sign-off">ليكِ دايمًا، زياد.</p>
+        </div>
+      </div>
+      <div class="envelope" data-aos="fade-up" data-aos-delay="100">
+        <div class="envelope-flap"></div>
+        <div class="envelope-seal"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.1C.4 8.6 2 5 5.4 5c2 0 3.3 1.1 4 2.1C10.1 6.1 11.4 5 13.4 5 16.8 5 18.4 8.6 16.8 11.9 14.3 16.4 12 21 12 21z"/></svg></div>
+        <div class="envelope-label">رسالة الامتنان</div>
+        <div class="envelope-paper">
+          <p>أشكر ربنا إنه رزقني بيكِ، وأشكرك إنتِ كمان إنكِ فضلتِ زي ما إنتِ، طيبة وقلبك أبيض... ده حاجة مش كل الناس بتتحلى بيها.</p>
+          <p class="sign-off">ليكِ دايمًا، زياد.</p>
+        </div>
+      </div>
+      <div class="envelope" data-aos="fade-up" data-aos-delay="200">
+        <div class="envelope-flap"></div>
+        <div class="envelope-seal"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.1C.4 8.6 2 5 5.4 5c2 0 3.3 1.1 4 2.1C10.1 6.1 11.4 5 13.4 5 16.8 5 18.4 8.6 16.8 11.9 14.3 16.4 12 21 12 21z"/></svg></div>
+        <div class="envelope-label">رسالة الغد</div>
+        <div class="envelope-paper">
+          <p>مش عارف بكرة هيجيب إيه، بس اللي عارفه إني عايزك جنبي في كل يوم جاي، مهما حصل.</p>
+          <p class="sign-off">ليكِ دايمًا، زياد.</p>
+        </div>
+      </div>
+      <div class="envelope" data-aos="fade-up">
+        <div class="envelope-flap"></div>
+        <div class="envelope-seal"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.1C.4 8.6 2 5 5.4 5c2 0 3.3 1.1 4 2.1C10.1 6.1 11.4 5 13.4 5 16.8 5 18.4 8.6 16.8 11.9 14.3 16.4 12 21 12 21z"/></svg></div>
+        <div class="envelope-label">رسالة الشوق</div>
+        <div class="envelope-paper">
+          <p>لما ببعد عنك بحس إن نص الدنيا ناقصة، ومفيش حاجة بتكمّل الفراغ ده غير صوتك أو ضحكتك.</p>
+          <p class="sign-off">ليكِ دايمًا، زياد.</p>
+        </div>
+      </div>
+      <div class="envelope" data-aos="fade-up" data-aos-delay="100">
+        <div class="envelope-flap"></div>
+        <div class="envelope-seal"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.1C.4 8.6 2 5 5.4 5c2 0 3.3 1.1 4 2.1C10.1 6.1 11.4 5 13.4 5 16.8 5 18.4 8.6 16.8 11.9 14.3 16.4 12 21 12 21z"/></svg></div>
+        <div class="envelope-label">رسالة الفخر</div>
+        <div class="envelope-paper">
+          <p>أنا فخور بيكِ جدًا، بكل حاجة بتعمليها، وبكل قرار بتاخديه بشجاعة. ربنا يخليكِ ليا يا رب.</p>
+          <p class="sign-off">ليكِ دايمًا، زياد.</p>
+        </div>
+      </div>
+      <div class="envelope" data-aos="fade-up" data-aos-delay="200">
+        <div class="envelope-flap"></div>
+        <div class="envelope-seal"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.1C.4 8.6 2 5 5.4 5c2 0 3.3 1.1 4 2.1C10.1 6.1 11.4 5 13.4 5 16.8 5 18.4 8.6 16.8 11.9 14.3 16.4 12 21 12 21z"/></svg></div>
+        <div class="envelope-label">رسالة العهد</div>
+        <div class="envelope-paper">
+          <p>عايزك تعرفي إني هفضل جنبك مهما كان الظرف... ده مش كلام بس، ده وعد بيني وبينك.</p>
+          <p class="sign-off">ليكِ دايمًا، زياد.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="section" id="why">
+    <p class="eyebrow" data-aos="fade-up">ليه اخترتك</p>
+    <h2 class="section-title" data-aos="fade-up">١٠٠ سبب <span>بحبك عشانهم</span></h2>
+    <p class="why-intro" data-aos="fade-up">
+      عايزك تعرفي إنك في نظري <b>أنقى واحدة</b>، و<b>أطيب واحدة</b>، و<b>أحن واحدة</b>، و<b>أجمل بنت في العالم</b>...
+      روحك الخفيفة، ودمك الخفيف، وشخصيتك الحنينة، كل ده خلاني أحبك أكتر كل يوم. وده بس ١٠٠ سبب من آلاف الأسباب:
+    </p>
+    <div class="why-grid">
+      <div class="why-card" data-aos="fade-up">
+        <div class="why-num">001</div>
+        <p>لأنك أنقى قلب شفته في حياتي.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="why-num">002</div>
+        <p>لأنك أطيب بنت عرفتها في الدنيا.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="why-num">003</div>
+        <p>لأن قلبك أبيض زي الملايكة.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="why-num">004</div>
+        <p>لأنك ما بتحقديش على حد خالص.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up">
+        <div class="why-num">005</div>
+        <p>لأنك بتسامحي بسهولة من غير زعل يطول.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="why-num">006</div>
+        <p>لأنك بتحبي الخير للناس كلها.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="why-num">007</div>
+        <p>لأن نيتك دايمًا صافية.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="why-num">008</div>
+        <p>لأنك بتديني من غير ما تستنيني حاجة ترجع.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up">
+        <div class="why-num">009</div>
+        <p>لأن قلبك مليان حنان.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="why-num">010</div>
+        <p>لأنك أطيب من الدنيا كلها.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="why-num">011</div>
+        <p>لأنك أحن واحدة حسيت بيها في حياتي.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="why-num">012</div>
+        <p>لأن حضنك بياخد كل التعب.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up">
+        <div class="why-num">013</div>
+        <p>لأنك بتسأليني وأنا لسه ما قولتش إني تعبان.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="why-num">014</div>
+        <p>لأنك بتغطيني وأنا نايم.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="why-num">015</div>
+        <p>لأنك بتحسي بيا من نظرة عيني.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="why-num">016</div>
+        <p>لأنك بتدلعيني زي طفل صغير.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up">
+        <div class="why-num">017</div>
+        <p>لأنك بتهدي لما أعصب.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="why-num">018</div>
+        <p>لأنك بتسمعيني حتى لما مش فاهمة كل حاجة.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="why-num">019</div>
+        <p>لأن كلامك بيريح القلب.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="why-num">020</div>
+        <p>لأنك بتحضنيني بعينيكِ قبل إيديكِ.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up">
+        <div class="why-num">021</div>
+        <p>لأنك أجمل بنت شفتها في حياتي.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="why-num">022</div>
+        <p>لأن ابتسامتك بتنور يومي كله.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="why-num">023</div>
+        <p>لأن عنيكي فيهم كل حاجة حلوة.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="why-num">024</div>
+        <p>لأنك حلوة من غير ما تتكلفي.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up">
+        <div class="why-num">025</div>
+        <p>لأن جمالك مش بس في شكلك، ده جوايا برضه.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="why-num">026</div>
+        <p>لأن ضحكتك أحلى حاجة بسمعها.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="why-num">027</div>
+        <p>لأنك حلوة حتى وانتي زعلانة.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="why-num">028</div>
+        <p>لأنك حلوة بروحك قبل شكلك.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up">
+        <div class="why-num">029</div>
+        <p>لأن جمالك بيزيد كل يوم في عنيا.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="why-num">030</div>
+        <p>لأنك أحلى حاجة شفتها في الدنيا دي.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="why-num">031</div>
+        <p>لأن روحك خفيفة بتفرفش أي حد حواليكي.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="why-num">032</div>
+        <p>لأنك بتضحكيني حتى في أصعب الأيام.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up">
+        <div class="why-num">033</div>
+        <p>لأن جوك خفيف زي النسمة.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="why-num">034</div>
+        <p>لأنك بتحولي أي موقف عادي لذكرى حلوة.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="why-num">035</div>
+        <p>لأنك بتنسيني همومي بلمحة.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="why-num">036</div>
+        <p>لأن وجودك بس كفاية عشان يوم يبقى حلو.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up">
+        <div class="why-num">037</div>
+        <p>لأنك بتضحكي من قلبك مش تمثيل.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="why-num">038</div>
+        <p>لأنك بتنشري البهجة في أي مكان بتدخليه.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="why-num">039</div>
+        <p>لأنك خفيفة الظل بجد.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="why-num">040</div>
+        <p>لأن حواليكِ الدنيا بتبقى أخف.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up">
+        <div class="why-num">041</div>
+        <p>لأن دمك خفيف قوي.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="why-num">042</div>
+        <p>لأنك بتضحكيني بأبسط الحركات.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="why-num">043</div>
+        <p>لأنك بتعرفي تمزحي في وقتها.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="why-num">044</div>
+        <p>لأنك خفيفة الدم لدرجة إني بنسى همومي معاكي.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up">
+        <div class="why-num">045</div>
+        <p>لأنك بتفتكري النكت في أوقات غريبة وده بيضحكني أكتر.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="why-num">046</div>
+        <p>لأن كل حد بيحبك من أول ما يتكلم معاكي.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="why-num">047</div>
+        <p>لأنك بتعرفي تخليني أضحك حتى وأنا زعلان.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="why-num">048</div>
+        <p>لأنك دمك خفيف وده نادر جدًا.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up">
+        <div class="why-num">049</div>
+        <p>لأنك بتخلي أي جلسة عادية تتحول لضحك مش بيخلص.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="why-num">050</div>
+        <p>لأنك بتعرفي توازني بين الجد والهزار.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="why-num">051</div>
+        <p>لأنك بتهتمي بأدق التفاصيل.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="why-num">052</div>
+        <p>لأنك بتفتكري كل حاجة بحبها.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up">
+        <div class="why-num">053</div>
+        <p>لأنك بتسأليني أكلت ولا لأ حتى لو إحنا مش قاعدين مع بعض.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="why-num">054</div>
+        <p>لأنك بتحسي بيا قبل ما أتكلم.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="why-num">055</div>
+        <p>لأنك بتديني الأولوية دايمًا.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="why-num">056</div>
+        <p>لأنك مهتمة بأهلي زي ما إنتي مهتمة بيا.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up">
+        <div class="why-num">057</div>
+        <p>لأنك صبورة عليا.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="why-num">058</div>
+        <p>لأنك بتحاولي تفهميني حتى لو تعبتي.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="why-num">059</div>
+        <p>لأنك مش بتبخلي بوقتك عليا.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="why-num">060</div>
+        <p>لأنك بتحسي بكل حد حواليكي مش بس بيا.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up">
+        <div class="why-num">061</div>
+        <p>لأنك بتحترمي رأيي حتى لو مختلفة معايا.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="why-num">062</div>
+        <p>لأنك صادقة معايا في كل حاجة.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="why-num">063</div>
+        <p>لأنك بتقفي جنبي في أصعب الظروف.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="why-num">064</div>
+        <p>لأنك مخلصة في كل حاجة بتعمليها.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up">
+        <div class="why-num">065</div>
+        <p>لأنك واثقة من نفسك من غير غرور.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="why-num">066</div>
+        <p>لأنك بتحبي حياتك وده بيخليني أحب حياتي معاكي.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="why-num">067</div>
+        <p>لأنك بتشجعيني حتى لو أنا مش واثق في نفسي.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="why-num">068</div>
+        <p>لأنك مسؤولة وبتاخدي قراراتك بحكمة.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up">
+        <div class="why-num">069</div>
+        <p>لأنك واقفة جنبي مش بس وقت الفرح.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="why-num">070</div>
+        <p>لأنك بتحبي بجد مش بكلام.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="why-num">071</div>
+        <p>لأنك عندك مبادئ وبتمشي عليها.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="why-num">072</div>
+        <p>لأنك متواضعة رغم كل حاجة فيكي.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up">
+        <div class="why-num">073</div>
+        <p>لأنك بتحاولي تبقي أحسن نسخة من نفسك.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="why-num">074</div>
+        <p>لأنك مش بتخافي تعترفي بغلطك.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="why-num">075</div>
+        <p>لأنك بتقدري الحاجات الصغيرة.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="why-num">076</div>
+        <p>لأنك بتحبي وتخافي على اللي بتحبيهم بصدق.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up">
+        <div class="why-num">077</div>
+        <p>لأنك عندك إحساس عالي جدًا.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="why-num">078</div>
+        <p>لأنك بتحسي بالناس اللي حواليكي.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="why-num">079</div>
+        <p>لأنك بتديني أمان مش موجود في حد تاني.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="why-num">080</div>
+        <p>لأنك بتحبي بعقل وقلب مع بعض.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up">
+        <div class="why-num">081</div>
+        <p>لأنك بتفتكري كل حاجة قولتها من زمان.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="why-num">082</div>
+        <p>لأنك بتخليني أكون أحسن نسخة مني.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="why-num">083</div>
+        <p>لأنك بتشجعيني أحقق أحلامي.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="why-num">084</div>
+        <p>لأنك جنبي في أضعف لحظاتي.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up">
+        <div class="why-num">085</div>
+        <p>لأنك بتحبيني على طبيعتي.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="why-num">086</div>
+        <p>لأنك بتاخدي بإيدي في أصعب الطرق.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="why-num">087</div>
+        <p>لأنك بتحسي بيا من صوتي بس.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="why-num">088</div>
+        <p>لأنك بتعرفي تهدييني بكلمتين.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up">
+        <div class="why-num">089</div>
+        <p>لأنك مصدر طاقة إيجابية في حياتي.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="why-num">090</div>
+        <p>لأنك بتحبيني حتى في أسوأ أيامي.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="why-num">091</div>
+        <p>لأنك مش زي أي حد قابلته في حياتي.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="why-num">092</div>
+        <p>لأنك نعمة ربنا حطها في حياتي.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up">
+        <div class="why-num">093</div>
+        <p>لأنك السبب إني بقيت أحسن.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="why-num">094</div>
+        <p>لأنك أنقى وأطيب وأحن واحدة عرفتها في حياتي.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="why-num">095</div>
+        <p>لأنك أجمل بنت في العالم من غير مبالغة.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="why-num">096</div>
+        <p>لأن روحك الخفيفة بتخلي أي حد يحبك من أول لقاء.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up">
+        <div class="why-num">097</div>
+        <p>لأن دمك الخفيف بيفرق قوي عن أي حد قابلته.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="why-num">098</div>
+        <p>لأن شخصيتك الحنونة بتخليني حاسس بأمان مش موجود في حتة تانية.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="why-num">099</div>
+        <p>لأنك ببساطة أحلى حاجة حصلتلي في الدنيا دي.</p>
+      </div>
+      <div class="why-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="why-num">100</div>
+        <p>لأنك ثهد، ومش محتاجة سبب تاني غير كده.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUNTER -->
+  <section class="section" id="counter">
+    <p class="eyebrow" data-aos="fade-up">معًا منذ</p>
+    <h2 class="section-title" data-aos="fade-up">مضى على <span>بداية رحلتنا</span></h2>
+    <div class="counter-grid" data-aos="fade-up">
+      <div class="counter-cell"><div class="counter-num" id="cDays">0</div><div class="counter-label">يوم</div></div>
+      <div class="counter-cell"><div class="counter-num" id="cHours">0</div><div class="counter-label">ساعة</div></div>
+      <div class="counter-cell"><div class="counter-num" id="cMinutes">0</div><div class="counter-label">دقيقة</div></div>
+      <div class="counter-cell"><div class="counter-num" id="cSeconds">0</div><div class="counter-label">ثانية</div></div>
+    </div>
+    <p class="counter-note" data-aos="fade-up">وكل ثانيةٍ تمضي، يزداد يقيني بأن اختياري لكِ كان أجمل ما كتب الله لي.</p>
+  </section>
+
+  <!-- FOOTER PRAYER -->
+  <section class="section" id="footer-prayer">
+    <div class="prayer-box">
+      <h2 class="prayer-title" data-aos="fade-up">دعاء من القلب</h2>
+      <p class="prayer-text" data-aos="fade-up">وفي ختام هذه الرحلة، لا أملك إلا أن أدعو الله من أعماق قلبي:</p>
+      <p class="prayer-text" data-aos="fade-up">اللهم احفظها بعينك التي لا تنام، وأدم عليها الصحة والعافية، واملأ قلبها سكينةً وطمأنينةً وسعادة.</p>
+      <p class="prayer-text" data-aos="fade-up">اللهم اجعلها دائمًا نورًا في أيامي، وسندًا لقلبي، ورفيقةً لدربي، وبارك لنا في ما بيننا، وأدم المودة والرحمة بيننا.</p>
+      <p class="prayer-text" data-aos="fade-up">اللهم إن كانت خيرًا لي، فاكتبها لي في الدنيا والآخرة، واجعلنا عونًا لبعضنا على طاعتك، ولا تُفرّق بين قلبينا إلا على خير.</p>
+      <p class="prayer-text" data-aos="fade-up">وأسأل الله أن تبقي دائمًا أجمل نعمةٍ في حياتي، وأن يرزقني القدرة على إسعادك، وأن يحفظ ابتسامتك ما حييت.</p>
+      <p class="prayer-text" data-aos="fade-up" style="font-weight:700;">آمين.</p>
+
+      <div class="verse-box" data-aos="fade-up">
+        <p class="verse-ar">﴿ وَجَعَلَ بَيْنَكُم مَوَدَّةً وَرَحْمَةً ﴾</p>
+        <p class="verse-ref">سورة الروم - الآية ٢١</p>
+      </div>
+
+      <p class="closing-line" data-aos="fade-up">سيُغلق هذا الموقع بعد لحظات، لكن ما في قلبي لكِ لن يُغلق أبدًا.</p>
+      <p class="made-with-love" data-aos="fade-up">صُنِع هذا الموقع بكل الحب... من أجلكِ وحدكِ.</p>
+
+      <p class="signature" data-aos="fade-up">بكل الحب...<br>زياد 🤍</p>
+    </div>
+  </section>
+
+</div>
+
+<!-- MUSIC BUTTON -->
+<button id="music-btn" aria-label="تشغيل الموسيقى">
+  <div class="ring"></div>
+  <svg id="musicIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+</button>
+<audio id="bgMusic" loop preload="none">
+  <!-- ضعي مسار ملف الموسيقى الخاص بكِ هنا -->
+  <source src="music/song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  /* ---------- Custom cursor ---------- */
+  const dot = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  let mx=0,my=0, rx=0, ry=0;
+  window.addEventListener('mousemove', e=>{
+    mx=e.clientX; my=e.clientY;
+    dot.style.left=mx+'px'; dot.style.top=my+'px';
+  });
+  function ringLoop(){
+    rx += (mx-rx)*0.18; ry += (my-ry)*0.18;
+    ring.style.left=rx+'px'; ring.style.top=ry+'px';
+    requestAnimationFrame(ringLoop);
+  }
+  ringLoop();
+  document.querySelectorAll('a, button, .envelope, input').forEach(el=>{
+    el.addEventListener('mouseenter', ()=> ring.classList.add('hovered'));
+    el.addEventListener('mouseleave', ()=> ring.classList.remove('hovered'));
+  });
+  window.addEventListener('click', e=>{
+    const r = document.createElement('div');
+    r.className='ripple';
+    r.style.left=e.clientX+'px'; r.style.top=e.clientY+'px';
+    document.body.appendChild(r);
+    setTimeout(()=>r.remove(), 700);
+  });
+
+  /* ---------- Loading screen ---------- */
+  const loadingScreen = document.getElementById('loading-screen');
+  setTimeout(()=>{
+    loadingScreen.classList.add('hidden');
+  }, 2600);
+
+  /* ---------- Lock screen ---------- */
+  const CORRECT_PASSWORD = "372026";
+  const lockScreen = document.getElementById('lock-screen');
+  const lockForm = document.getElementById('lockForm');
+  const lockInput = document.getElementById('lockInput');
+  const lockError = document.getElementById('lockError');
+  const site = document.getElementById('site');
+  let lenis;
+
+  lockForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    const val = lockInput.value.trim();
+    if(val === CORRECT_PASSWORD){
+      lockError.classList.remove('show');
+      lockScreen.classList.add('unlocking');
+      site.classList.add('revealed');
+      document.body.style.overflow='auto';
+      setTimeout(()=>{
+        initSiteAnimations();
+      }, 500);
+      setTimeout(()=> lockScreen.remove(), 1100);
+    } else {
+      lockError.classList.add('show');
+      lockInput.classList.add('shake');
+      setTimeout(()=> lockInput.classList.remove('shake'), 500);
+    }
+  });
+
+  /* lock body scroll until unlocked */
+  document.body.style.overflow='hidden';
+
+  /* ---------- Site init (after unlock) ---------- */
+  function initSiteAnimations(){
+
+    AOS.init({ duration: 900, easing: 'ease-out-cubic', once: true, offset: 60 });
+
+    // Lenis smooth scroll
+    if (window.Lenis) {
+      lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+      function raf(time){ lenis.raf(time); requestAnimationFrame(raf); }
+      requestAnimationFrame(raf);
+      lenis.on('scroll', ()=>{ if(window.ScrollTrigger) ScrollTrigger.update(); });
+    }
+
+    // Hero entrance
+    if (window.gsap) {
+      gsap.to('#hero .reveal', {
+        opacity:1, y:0, duration:1.1, stagger:0.15, ease:'power3.out', delay:0.2
+      });
+    } else {
+      document.querySelectorAll('#hero .reveal').forEach(el=>{ el.style.opacity=1; el.style.transform='none'; });
+    }
+
+    // Smooth scroll for hero button
+    document.getElementById('startJourney').addEventListener('click', function(e){
+      e.preventDefault();
+      const target = document.querySelector('#message');
+      if(lenis){ lenis.scrollTo(target, {duration:1.4}); }
+      else target.scrollIntoView({behavior:'smooth'});
+    });
+
+    // Light particles in hero
+    if (window.particlesJS) {
+      particlesJS('hero-particles', {
+        particles:{
+          number:{value:22,density:{enable:true,value_area:900}},
+          color:{value:"#C8A97E"},
+          shape:{type:"circle"},
+          opacity:{value:0.35,random:true},
+          size:{value:2.4,random:true},
+          line_linked:{enable:false},
+          move:{enable:true,speed:0.5,direction:"top",random:true,out_mode:"out"}
+        },
+        interactivity:{events:{onhover:{enable:false},onclick:{enable:false}}},
+        retina_detect:true
+      });
+    }
+
+    initCounter();
+  }
+
+  /* ---------- Envelopes ---------- */
+  document.querySelectorAll('.envelope').forEach(env=>{
+    env.addEventListener('click', ()=> env.classList.toggle('open'));
+  });
+
+  /* ---------- Music button ---------- */
+  const musicBtn = document.getElementById('music-btn');
+  const bgMusic = document.getElementById('bgMusic');
+  const musicIcon = document.getElementById('musicIcon');
+  const playPath = "M8 5v14l11-7z";
+  const pausePath = "M7 5h4v14H7zM13 5h4v14h-4z";
+  musicBtn.addEventListener('click', ()=>{
+    if(bgMusic.paused){
+      bgMusic.play().catch(()=>{ /* no audio file provided yet */ });
+      musicBtn.classList.add('playing');
+      musicIcon.querySelector('path').setAttribute('d', pausePath);
+    } else {
+      bgMusic.pause();
+      musicBtn.classList.remove('playing');
+      musicIcon.querySelector('path').setAttribute('d', playPath);
+    }
+  });
+
+  /* ---------- Live counter ---------- */
+  function initCounter(){
+    const startDate = new Date("2026-07-03T00:00:00");
+    const dEl = document.getElementById('cDays');
+    const hEl = document.getElementById('cHours');
+    const mEl = document.getElementById('cMinutes');
+    const sEl = document.getElementById('cSeconds');
+    function tick(){
+      const now = new Date();
+      let diff = Math.max(0, now - startDate);
+      const days = Math.floor(diff/86400000);
+      const hours = Math.floor((diff%86400000)/3600000);
+      const minutes = Math.floor((diff%3600000)/60000);
+      const seconds = Math.floor((diff%60000)/1000);
+      dEl.textContent = days;
+      hEl.textContent = String(hours).padStart(2,'0');
+      mEl.textContent = String(minutes).padStart(2,'0');
+      sEl.textContent = String(seconds).padStart(2,'0');
+    }
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  /* ---------- Reduced motion respect ---------- */
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.style.scrollBehavior = 'auto';
+  }
+
+});
+</script>
+</body>
+</html>
